@@ -119,20 +119,26 @@ esac
 
 # ─── Shell Choice ────────────────────────────────────────────────────
 if [[ -z "$SHELL_CHOICE" ]]; then
-    echo ""
-    echo -e "${BOLD}Which shell do you want to use?${NC}"
-    echo ""
-    echo -e "  ${GREEN}1)${NC} ${BOLD}Fish${NC}  — Modern shell, amazing defaults, not POSIX"
-    echo -e "  ${GREEN}2)${NC} ${BOLD}Zsh${NC}   — POSIX-compatible, fish-like with plugins"
-    echo ""
-    while true; do
-        read -rp "Choose [1/2]: " choice
-        case "$choice" in
-            1|fish) SHELL_CHOICE="fish"; break ;;
-            2|zsh)  SHELL_CHOICE="zsh"; break ;;
-            *) echo "Please enter 1 or 2." ;;
-        esac
-    done
+    # Linux 环境（Debian/Ubuntu 与 WSL）跳过交互选择，默认使用 Zsh；macOS 保持交互选择
+    if [[ "$OS" == "debian" || "$OS" == "wsl" ]]; then
+        SHELL_CHOICE="zsh"
+        info "Linux detected — skipping shell selection, defaulting to ${BOLD}zsh${NC}"
+    else
+        echo ""
+        echo -e "${BOLD}Which shell do you want to use?${NC}"
+        echo ""
+        echo -e "  ${GREEN}1)${NC} ${BOLD}Fish${NC}  — Modern shell, amazing defaults, not POSIX"
+        echo -e "  ${GREEN}2)${NC} ${BOLD}Zsh${NC}   — POSIX-compatible, fish-like with plugins"
+        echo ""
+        while true; do
+            read -rp "Choose [1/2]: " choice
+            case "$choice" in
+                1|fish) SHELL_CHOICE="fish"; break ;;
+                2|zsh)  SHELL_CHOICE="zsh"; break ;;
+                *) echo "Please enter 1 or 2." ;;
+            esac
+        done
+    fi
 fi
 
 echo ""
@@ -1603,7 +1609,7 @@ echo -e "    🔍 fzf                  — fuzzy finder"
 (is_opt_enabled yazi || has_cmd yazi) && echo -e "    🗂  yazi                 — terminal file manager"
 (is_opt_enabled chezmoi || has_cmd chezmoi) && echo -e "    🏠 chezmoi              — dotfiles manager"
 (is_opt_enabled atuin || has_cmd atuin) && echo -e "    📜 atuin                — shell history sync"
-(is_opt_enabled zellij || has_cmd zellij) && echo -e "    🪟 zellij               — terminal multiplexer"
+(is_opt_enabled zellij || has_cmd zellij) && echo -e "    🪟  zellij               — terminal multiplexer"
 (is_opt_enabled fnm || has_cmd fnm) && echo -e "    🟢 fnm                  — Node version manager (fast!)"
 echo ""
 echo -e "  ${YELLOW}Next steps:${NC}"
