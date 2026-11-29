@@ -220,6 +220,8 @@ alias lg='lazygit'
 alias y='yazi'
 alias sr='sudo -i'
 alias dus='du -d 1 -h | sort -hr'
+alias zlj='zellij'
+alias c='clear'
 
 # 兼容 Debian/Ubuntu 命令名
 command -v batcat &>/dev/null && alias bat='batcat'
@@ -251,3 +253,8 @@ if [[ -n "$BREW_PREFIX" && -f "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-sy
 elif [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
     source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
+
+# 固定时区与英文语言环境
+export TZ="Asia/Tokyo"
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
