@@ -1368,12 +1368,9 @@ case "$OS" in
         fi
         ;;
     debian|wsl)
-        info "Applying Starship gruvbox-rainbow preset for Linux..."
-        if has_cmd starship || $DRY_RUN; then
-            run_cmd starship preset gruvbox-rainbow -o "$HOME/.config/starship.toml"
-        else
-            run_cmd cp "$CONFIGS_DIR/starship.toml" "$HOME/.config/starship.toml"
-        fi
+        info "Applying Starship gruvbox-rainbow config (with hostname) for Linux..."
+        # 直接部署仓库内置的 Gruvbox Rainbow 配置，保留 Debian/Linux 主机名显示
+        run_cmd cp "$CONFIGS_DIR/starship.toml" "$HOME/.config/starship.toml"
         ;;
 esac
 success "Starship config deployed"
