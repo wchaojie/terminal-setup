@@ -463,6 +463,8 @@ case "$OS" in
         pkg_install "unzip"
         pkg_install "build-essential"
         pkg_install "file"
+        # Debian 最小化系统与容器镜像默认不含 python3，补充安装以供终端插件与脚本使用
+        pkg_install "python3"
         success "apt package manager ready"
         ;;
 esac
